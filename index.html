@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Removing photo metadata on iPhone, Android, Windows and Mac: what the built-in options actually do</title><meta name="description" content="What the built-in metadata removal on iPhone, Android, Windows and macOS removes, and what it leaves behind."><style>body{max-width:720px;margin:40px auto;padding:0 18px;font:17px/1.65 system-ui,sans-serif}</style></head><body><h1>Removing photo metadata on iPhone, Android, Windows and Mac: what the built-in options actually do</h1>
+<p>Every major platform has some built-in way to strip metadata from a photo. None of them removes everything, and each removes something different. Here is what you get without installing anything.</p>
+<h2>iPhone and iPad</h2>
+<ul>
+<li><strong>Share sheet → Options → Location off</strong> removes GPS from that one share. Camera model, lens, timestamps and any XMP or C2PA data stay.</li>
+<li><strong>Photos → Info (i) → Adjust → No Location</strong> removes location from the library copy.</li>
+<li>Converting HEIC to JPEG on export (Settings → Photos → Transfer to Mac or PC → Automatic) does not reliably drop EXIF.</li>
+</ul>
+<h2>Android</h2>
+<ul>
+<li>Google Photos removes location from shared links if "Remove geo location" is enabled under Sharing settings. The original in your library keeps it.</li>
+<li>Some Gallery apps offer "Remove location data" on share. Like iOS, this targets GPS only.</li>
+</ul>
+<h2>Windows</h2>
+<p>File Explorer → Properties → Details → <strong>Remove Properties and Personal Information</strong> can create a copy with "all possible properties removed". It handles common EXIF fields on JPEG well. It does not understand C2PA manifests or PNG text chunks.</p>
+<h2>macOS</h2>
+<p>Preview → Tools → Show Inspector → GPS tab → <strong>Remove Location Info</strong>. Only GPS. There is no built-in "strip all" in Preview.</p>
+<h2>What none of them handle</h2>
+<ul>
+<li><strong>C2PA Content Credentials</strong> (signed manifests from cameras, Adobe tools and AI generators).</li>
+<li><strong>PNG text chunks</strong> where image generators store prompts.</li>
+<li><strong>XMP history and IPTC captions</strong> in many cases.</li>
+</ul>
+<p>For those, use a tool that lists each category before and after. The <a href="https://removeaimeta.com/photo-metadata">photo metadata viewer and cleaner</a> on Remove AI Meta does this in the browser on any of the four platforms, then re-reads the cleaned file so you can confirm what is gone.</p>
+<h2>A simple routine</h2>
+<ol>
+<li>Turn off camera location if you do not need it.</li>
+<li>For files you send as files, check them first.</li>
+<li>After cleaning, open the result again. If a field is still there, the cleaner did not remove it.</li>
+</ol></body></html>
