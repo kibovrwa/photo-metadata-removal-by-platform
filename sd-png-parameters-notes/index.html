@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stable Diffusion PNG metadata on the copy you publish</title>
+<meta name="description" content="The Stable Diffusion PNG metadata in a generated file is the setup written beside the picture.">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="ZmHWMKtqwqiGhDDyqFqZaUjItKGV3wPVbuh0st7OBFg" />
+<meta name="msvalidate.01" content="0C0B09E7980496840ADBC87F45C2BB11" />
+<link rel="canonical" href="https://kibovrwa.github.io/photo-metadata-removal-by-platform/sd-png-parameters-notes/">
+<meta property="og:title" content="Stable Diffusion PNG metadata on the copy you publish">
+<meta property="og:description" content="The Stable Diffusion PNG metadata in a generated file is the setup written beside the picture.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kibovrwa.github.io/photo-metadata-removal-by-platform/sd-png-parameters-notes/">
+<style>:root{--a:#0369a1;--ad:#0c4a6e;--soft:#f0f9ff;--ink:#14161a;--mute:#5b6270;--line:#e3e6ea;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}header.nav{border-bottom:1px solid var(--line);background:#fff}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:3.6rem;gap:1rem}
+.brand{font-weight:700}.brand span{color:var(--a)}nav.menu{display:flex;gap:1.1rem;flex-wrap:wrap}nav.menu a{color:var(--mute);text-decoration:none;font-size:.92rem}
+.hero{background:linear-gradient(180deg,var(--soft),#fff);border-bottom:1px solid var(--line);padding:3rem 0 2.4rem}
+.eyebrow{font:600 .78rem ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ad);margin:0 0 .6rem}
+.hero h1{font-size:2.2rem;line-height:1.2;margin:0 0 1rem;max-width:50rem}.lead{font-size:1.1rem;max-width:46rem;margin:0 0 1.5rem}
+.cta{display:inline-block;background:var(--a);color:#fff!important;text-decoration:none;font-weight:600;padding:.75rem 1.3rem;border-radius:8px}.cta:hover{background:var(--ad)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0 0}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem}
+.card b{display:block;margin-bottom:.3rem}.card p{margin:0;color:var(--mute);font-size:.93rem}
+main.article{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 2.5rem}main h2{font-size:1.42rem;line-height:1.3;margin:2.3rem 0 .7rem}main h3{font-size:1.1rem;margin:1.5rem 0 .4rem}
+main ul{padding-left:1.2rem}code{background:#f3f4f6;padding:0 .25rem;border-radius:4px;font-size:.9em}a.kw{color:var(--a);font-weight:600}
+footer{background:#f7f8fa;border-top:1px solid var(--line);padding:1.4rem 0;color:var(--mute);font-size:.9rem}footer p{margin:0}
+@media(max-width:760px){.hero h1{font-size:1.75rem}.cards{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="brand">Stable Diffusion PNG Metadata <span>Notes</span></div><nav class="menu"><a href="#what-the-parameters-text-contains">Guide</a><a href="#faq">FAQ</a><a href="#match-the-file-to-the-person-receiving-it">Summary</a></nav></div></header>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Reference notes · Stable Diffusion PNG metadata</p>
+<h1>Stable Diffusion PNG metadata on the copy you publish</h1>
+<p class="lead">The Stable Diffusion PNG metadata in a generated file is the setup written beside the picture. Automatic1111-style interfaces write it as one text chunk named parameters. Node-based interfaces usually write JSON, and that JSON can name models and folders on the machine that rendered the frame. Keep the chunk when a later session has to repeat the image, and remove it from the file other people will download.</p>
+<a class="cta" href="https://removeaimeta.com/stable-diffusion-png-metadata">Stable Diffusion PNG metadata</a>
+<div class="cards">
+<div class="card"><b>What the parameters text contains</b><p>An Automatic1111-style PNG save adds one ancillary text chunk with the key parameters.</p></div>
+<div class="card"><b>JSON under prompt, workflow, and sd-metadata</b><p>The API prompt is a text chunk named prompt.</p></div>
+<div class="card"><b>How to view the chunk on purpose</b><p>In an Automatic1111-style UI, PNG info shows the parameters block and can send the prompt, negative, seed, and sampler back to a generation tab.</p></div>
+</div>
+</div></section>
+<main class="article">
+<h2 id="what-the-parameters-text-contains">What the parameters text contains</h2>
+<p>An Automatic1111-style PNG save adds one ancillary text chunk with the key parameters. The value is one block of plain text, with no signature attached. Stock output has no Content Credentials manifest. A manifest appears only if a node or a later editor writes one.</p>
+<p>Inside it are the prompt and the negative prompt, the sampler and step count, CFG scale, seed, pixel dimensions, the model name, and a hash of the model file. Extra lines follow when another pass ran or an extension appended settings. The PNG info view shows this text, and that UI can copy it back into the prompt boxes. Anyone holding the file can read the method.</p>
+<p>Keep the record in the project folder. A finished poster, a shop image, or a client file meant to contain only the picture is a poor place for the same block.</p>
+<h2 id="json-under-prompt-workflow-and-sd-metadata">JSON under prompt, workflow, and sd-metadata</h2>
+<p>Node-based saves split the setup by key. The API prompt is a text chunk named prompt. When the server is set to record metadata, the interface graph is saved under the key workflow. Some builds add sd-metadata, also JSON. Comment and Software are shorter keys that some saves fill.</p>
+<p>Workflow JSON can grow large. It may name the checkpoints and LoRAs from the rendering computer, often beside a home folder or an account name, so the PNG carries a small map of that disk. Removing the map before a public post is a privacy cut, whatever label a site adds afterward.</p>
+<h2 id="how-to-view-the-chunk-on-purpose">How to view the chunk on purpose</h2>
+<p>Open the PNG the interface just wrote. In an Automatic1111-style UI, PNG info shows the parameters block and can send the prompt, negative, seed, and sampler back to a generation tab. That panel expects the parameters key, so a node-graph file may look empty. For any other file, open a browser-based metadata cleaner, drop the PNG in, and read the field report for parameters, prompt, workflow, or sd-metadata. Stop once you have read it.</p>
+<p>The report describes that file alone. A resize, a flatten, or a screenshot builds a new container, and the setup remains only if the chunk came along. A screen capture is a new bitmap and usually lacks the chunk. The cleaner can rebuild a prompt only from text the file still holds, so give received files the same read. They can still carry someone else's prompt and model hash.</p>
+<h2 id="when-the-setup-should-stay">When the setup should stay</h2>
+<p>Leave the chunk when you need a faithful rerun. Seed, sampler, CFG scale, size, and model hash outlast a note such as "the blue coat version." That original is the master for a character series or a frame you will regenerate at the same size.</p>
+<p>Leave it when the audience asked for the method: a tutorial, a class handout, a challenge thread, or a model-gallery post. If that site rebuilds uploads and drops ancillary chunks, paste the parameters text into the post so the settings remain.</p>
+<p>Send the master to a collaborator matching a face, a layout, or lighting. They need the negative prompt and the step count. Keep two files after that: an intact master, and a duplicate you quiet. The seed leaves with the chunk, so a quiet file has no path back to those settings.</p>
+<h2 id="quiet-the-copy-that-leaves-the-folder">Quiet the copy that leaves the folder</h2>
+<p>Galleries, client folders, and print listings need the picture. Remove <a class="kw" href="https://removeaimeta.com/stable-diffusion-png-metadata">the prompt text Stable Diffusion hides in a PNG</a> on the duplicate, and leave the original file untouched. Inspect, strip, and the check run in the browser tab, and the cleaned file is produced on that machine.</p>
+<p>AI only deletes the PNG text chunks parameters and prompt, together with sd-metadata, Comment, and Software, and it removes a Content Credentials manifest if one is present. Camera EXIF and GPS stay. On a composite over a phone photo, follow with a privacy pass so location leaves once the prompt is gone from the report.</p>
+<p>The workflow key sits outside the AI-only list. If After still shows that text chunk, switch to All metadata and verify again. All metadata removes plain, international, and compressed PNG text chunks, graph included. EXIF / GPS mode also drops textual chunks, along with EXIF and any C2PA store. Judge the result from the After column, which parses the stripped file again.</p>
+<p>Download once those setup lines are absent. The download uses your filename with -cleaned on the end. Dimensions and pixels stay, with no new compression. The first image needs no account. Pro, paid once, returns a folder as a single ZIP and a receipt of the cleared fields.</p>
+<h2 id="other-saves-and-what-a-quiet-file-still-shows">Other saves, and what a quiet file still shows</h2>
+<p>JPEG and WebP exports often place the same setup in an EXIF comment. AI only leaves ordinary EXIF, so After still lists it. All metadata removes that comment and removes WebP XMP. A signed manifest is present only when the graph or a later editor added one.</p>
+<p>Video, including a node-graph clip, is outside this still-image pass. Export a PNG, JPEG, or WebP of the frame, then inspect the still.</p>
+<p>The seed leaves with the chunk, and the samples give the tool nothing to rebuild it from. A watermark written into the samples by a model or an extension stays, SynthID included. The picture itself is unchanged, so later recognition can still happen.</p>
+<p>Instagram, Facebook, and TikTok may attach their own label from a pixel mark or from a disclosure chosen in the composer. An existing post keeps whatever label it already shows. Uploading a cleaned file later leaves that post alone. Where realistic AI work must be disclosed, use their caption or toggle.</p>
+<h2 id="faq">FAQ</h2>
+<p>What does an Automatic1111-style PNG keep in parameters?</p>
+<p>Prompt, negative prompt, sampler, step count, CFG scale, seed, dimensions, and the model name with its hash. Lines from an extension sit in that same block. AI only removes that chunk. The picture stays as saved.</p>
+<p>Why does workflow remain after AI only?</p>
+<p>The pass uses a fixed key list, and prompt is on it. The workflow key is separate, so that chunk stays. All metadata clears the remaining PNG text chunks. Read After again before you download.</p>
+<p>The prompt is still inside my JPEG. Where is it?</p>
+<p>These tools often write the setup into an EXIF comment on JPEG and WebP. AI only keeps ordinary EXIF. All metadata removes that segment. Check After before you upload.</p>
+<p>Does cleaning make the picture undetectable or drop a platform label?</p>
+<p>What leaves is the readable setup. SynthID and any other watermark carried in the pixels stay. Platform labeling can still occur, and a post that is already public keeps its label. Any disclosure that platform requires is still yours to add.</p>
+<h2 id="match-the-file-to-the-person-receiving-it">Match the file to the person receiving it</h2>
+<p>Keep the generation PNG when you might rerun it, or when a collaborator or a community thread needs the settings. Clean a duplicate for a gallery, a client handoff, or a listing. Inspect first: parameters block, workflow graph, or EXIF comment. AI only covers the named generation keys. All metadata is the follow-up when workflow or an EXIF comment remains. Post the file ending in -cleaned, keep the original for the seed, and add any disclosure the platform asks for.</p>
+</main>
+<footer><div class="wrap"><p>Independent notes on image and document metadata. Written to explain what files carry and how to check them; not affiliated with any platform named here.</p></div></footer>
+</body>
+</html>
